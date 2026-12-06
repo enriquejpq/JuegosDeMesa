@@ -134,6 +134,7 @@
         <!-- Texto para volver al login -->
         <TextView
             android:id="@+id/txtIrLoginRegistro"
+            android:onClick="irALogin"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center_horizontal"
