@@ -2,8 +2,10 @@ package com.example.juegosdemesa
 
 import android.content.Intent
 import android.os.Bundle
+import android.util.Patterns
 import android.view.View
 import android.widget.EditText
+import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -29,6 +31,26 @@ class MainActivity : AppCompatActivity() {
     }
 
     fun ingresar(view: View) {
+        val correo = edtCorreo.text.toString().trim()
+        val contrasena = edtContrasena.text.toString()
+
+        if (correo.isEmpty()) {
+            edtCorreo.error = "Ingresa tu correo"
+            edtCorreo.requestFocus()
+            return
+        }
+        if (!Patterns.EMAIL_ADDRESS.matcher(correo).matches()) {
+            edtCorreo.error = "El correo no es válido"
+            edtCorreo.requestFocus()
+            return
+        }
+        if (contrasena.length < 6) {
+            edtContrasena.error = "La contraseña debe tener al menos 6 caracteres"
+            edtContrasena.requestFocus()
+            return
+        }
+
+        Toast.makeText(this, "¡Bienvenido/a, $correo!", Toast.LENGTH_SHORT).show()
         startActivity(Intent(this, ListaActivity::class.java))
         finish()
     }
