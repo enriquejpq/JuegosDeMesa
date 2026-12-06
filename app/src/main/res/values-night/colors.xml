@@ -1,2 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources></resources>
+<!-- Colores de la app en modo oscuro (mismos nombres, otros valores) -->
+<resources>
+    <color name="primario">#7FD3B8</color>
+    <color name="texto_sobre_primario">#00382C</color>
+    <color name="fondo">#121614</color>
+    <color name="fondo_tarjeta">#1F2A26</color>
+    <color name="texto_principal">#E6E9E7</color>
+    <color name="texto_secundario">#AAB6B1</color>
+    <color name="acento">#F2C14E</color>
+    <color name="peligro">#F2B8B5</color>
+    <color name="texto_sobre_peligro">#601410</color>
+</resources>
