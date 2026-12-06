@@ -1,10 +1,13 @@
 package com.example.juegosdemesa
 
 import android.os.Bundle
+import android.util.Patterns
 import android.view.View
 import android.widget.CheckBox
 import android.widget.EditText
+import android.widget.RadioButton
 import android.widget.RadioGroup
+import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -37,7 +40,54 @@ class RegistroActivity : AppCompatActivity() {
         chkTerminos = findViewById(R.id.chkTerminosRegistro)
 
     }
+
     fun irALogin(view: View) {
+        finish()
+    }
+
+    fun crearCuenta(view: View) {
+        val nombre = edtNombre.text.toString().trim()
+        val correo = edtCorreo.text.toString().trim()
+        val contrasena = edtContrasena.text.toString().trim()
+        val repetir = edtRepetir.text.toString().trim()
+
+        if (nombre.isEmpty()) {
+            edtNombre.error = "Ingresa tu nombre"
+            edtNombre.requestFocus()
+            return
+        }
+        if (correo.isEmpty()) {
+            edtCorreo.error = "Ingresa tu correo"
+            edtCorreo.requestFocus()
+            return
+        }
+        if (!Patterns.EMAIL_ADDRESS.matcher(correo).matches()) {
+            edtCorreo.error = "El correo no es válido"
+            edtCorreo.requestFocus()
+            return
+        }
+        if (contrasena.length < 6) {
+            edtContrasena.error = "La contraseña debe tener al menos 6 caracteres"
+            edtContrasena.requestFocus()
+            return
+        }
+        if (contrasena != repetir) {
+            edtRepetir.error = "Las contraseñas no coinciden"
+            edtRepetir.requestFocus()
+            return
+        }
+        if (!chkTerminos.isChecked) {
+            Toast.makeText(this, "Debes aceptar los términos y condiciones", Toast.LENGTH_SHORT)
+                .show()
+            return
+        }
+
+        val idElegido = rgTipoJuego.checkedRadioButtonId
+        val rbElegido: RadioButton = findViewById(idElegido)
+        val tipoJuego = rbElegido.text.toString()
+
+        Toast.makeText(this, "Cuenta creada, $nombre. Prefieres: $tipoJuego", Toast.LENGTH_LONG)
+            .show()
         finish()
     }
 }

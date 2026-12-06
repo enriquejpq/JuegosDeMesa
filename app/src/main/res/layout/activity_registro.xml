@@ -125,6 +125,7 @@
         <!-- Botón para crear la cuenta -->
         <Button
             android:id="@+id/btnCrearCuentaRegistro"
+            android:onClick="crearCuenta"
             style="@style/EstiloBoton"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
