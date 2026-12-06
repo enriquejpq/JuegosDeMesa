@@ -75,15 +75,6 @@
                 android:textSize="16sp"
                 android:textColor="@color/texto_principal" />
 
-            <TextView
-                android:id="@+id/txtEdadDetalle"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:text="@string/detalle_edad"
-                android:textSize="16sp"
-                android:textColor="@color/texto_principal" />
-
             <!-- Veces jugado (en color dorado) -->
             <TextView
                 android:id="@+id/txtVecesDetalle"
@@ -124,6 +115,7 @@
         <!-- Botón para editar -->
         <Button
             android:id="@+id/btnEditarDetalle"
+            android:onClick="editarJuego"
             style="@style/EstiloBoton"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -132,6 +124,7 @@
         <!-- Botón para eliminar (en rojo) -->
         <Button
             android:id="@+id/btnEliminarDetalle"
+            android:onClick="eliminarJuego"
             style="@style/EstiloBoton"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

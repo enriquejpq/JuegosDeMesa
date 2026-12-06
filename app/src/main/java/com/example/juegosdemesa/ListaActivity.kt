@@ -34,14 +34,35 @@ class ListaActivity : AppCompatActivity() {
     }
 
     fun verJuego1(view: View) {
-        startActivity(Intent(this, DetalleActivity::class.java))
+        val intent = Intent(this, DetalleActivity::class.java)
+        intent.putExtra("nombre", "Catan")
+        intent.putExtra("categoria", "Estrategia")
+        intent.putExtra("jugadores", "3 a 4")
+        intent.putExtra("duracion", 90)
+        intent.putExtra("notas", "Ideal para jugar en familia los domingos.")
+        intent.putExtra("veces", 12)
+        startActivity(intent)
     }
 
     fun verJuego2(view: View) {
-        startActivity(Intent(this, DetalleActivity::class.java))
+        val intent = Intent(this, DetalleActivity::class.java)
+        intent.putExtra("nombre", "Dixit")
+        intent.putExtra("categoria", "Party")
+        intent.putExtra("jugadores", "3 a 8")
+        intent.putExtra("duracion", 30)
+        intent.putExtra("notas", "Funciona muy bien con amigos que no juegan mucho.")
+        intent.putExtra("veces", 7)
+        startActivity(intent)
     }
 
     fun verJuego3(view: View) {
-        startActivity(Intent(this, DetalleActivity::class.java))
+        val intent = Intent(this, DetalleActivity::class.java)
+        intent.putExtra("nombre", "Uno")
+        intent.putExtra("categoria", "Cartas")
+        intent.putExtra("jugadores", "2 a 10")
+        intent.putExtra("duracion", 20)
+        intent.putExtra("notas", "Rápido de explicar, perfecto para empezar la tarde.")
+        intent.putExtra("veces", 25)
+        startActivity(intent)
     }
 }
