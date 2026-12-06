@@ -75,6 +75,7 @@
         <!-- Botón para preguntar a la IA -->
         <Button
             android:id="@+id/btnPreguntarIA"
+            android:onClick="preguntarIA"
             style="@style/EstiloBoton"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -109,7 +110,7 @@
             android:layout_height="wrap_content"
             android:padding="16dp"
             android:lineSpacingExtra="4sp"
-            android:text="@string/ia_respuesta_ejemplo"
+            android:text="@string/ia_respuesta_inicial"
             android:textSize="16sp"
             android:textColor="@color/texto_principal" />
     </ScrollView>

@@ -78,6 +78,7 @@
 
             <RadioButton
                 android:id="@+id/rbEstrategiaAgregar"
+                android:checked="true"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/categoria_estrategia" />
@@ -163,6 +164,7 @@
         <!-- Botón para guardar -->
         <Button
             android:id="@+id/btnGuardarAgregar"
+            android:onClick="guardarJuego"
             style="@style/EstiloBoton"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

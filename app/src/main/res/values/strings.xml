@@ -66,6 +66,7 @@
     <string name="btn_eliminar">Eliminar de mi colección</string>
 
     <!-- IA -->
+    <string name="ia_respuesta_inicial">Escribe con quién vas a jugar y toca Recomendar juego.</string>
     <string name="ia_titulo">Recomendador IA</string>
     <string name="ia_subtitulo">Cuéntale a la IA con quién y cuánto tiempo vas a jugar</string>
     <string name="ia_pregunta">¿Con quién vas a jugar?</string>
