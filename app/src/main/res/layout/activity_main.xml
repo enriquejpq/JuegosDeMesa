@@ -66,6 +66,7 @@
         <!-- Botón para ingresar -->
         <Button
             android:id="@+id/btnIngresarLogin"
+            android:onClick="ingresar"
             style="@style/EstiloBoton"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -74,6 +75,7 @@
         <!-- Texto para ir a la pantalla de registro -->
         <TextView
             android:id="@+id/txtIrRegistroLogin"
+            android:onClick="irARegistro"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"

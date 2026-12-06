@@ -29,6 +29,7 @@
         <!-- Botón para ir a la IA -->
         <ImageButton
             android:id="@+id/btnIALista"
+            android:onClick="abrirIA"
             android:layout_width="48dp"
             android:layout_height="48dp"
             android:src="@android:drawable/star_big_on"
@@ -39,12 +40,24 @@
         <!-- Botón para agregar un juego -->
         <ImageButton
             android:id="@+id/btnAgregarLista"
+            android:onClick="abrirAgregar"
             android:layout_width="48dp"
             android:layout_height="48dp"
             android:src="@android:drawable/ic_input_add"
             android:background="@android:color/transparent"
             app:tint="@color/primario"
             android:contentDescription="@string/desc_btn_agregar" />
+
+        <ImageButton
+            android:id="@+id/btnCerrarSesionLista"
+            android:onClick="cerrarSesion"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:src="@android:drawable/ic_menu_close_clear_cancel"
+            android:background="@android:color/transparent"
+            app:tint="@color/primario"
+            android:contentDescription="@string/desc_btn_cerrar_sesion" />
+
     </LinearLayout>
 
     <!-- Cantidad de juegos -->
@@ -105,6 +118,7 @@
                 <!-- Botón para ver el detalle -->
                 <ImageButton
                     android:id="@+id/btnVerJuego1"
+                    android:onClick="verJuego1"
                     android:layout_width="48dp"
                     android:layout_height="48dp"
                     android:src="@android:drawable/ic_menu_view"
@@ -145,6 +159,7 @@
 
                 <ImageButton
                     android:id="@+id/btnVerJuego2"
+                    android:onClick="verJuego2"
                     android:layout_width="48dp"
                     android:layout_height="48dp"
                     android:src="@android:drawable/ic_menu_view"
@@ -185,6 +200,7 @@
 
                 <ImageButton
                     android:id="@+id/btnVerJuego3"
+                    android:onClick="verJuego3"
                     android:layout_width="48dp"
                     android:layout_height="48dp"
                     android:src="@android:drawable/ic_menu_view"

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Textos de la app -->
 <resources>
-    <string name="app_name">JuegosDeMesa</string>
+    <string name="app_name">Juegos de Mesa</string>
 
     <!-- Login -->
     <string name="desc_logo">Logo de Juegos de Mesa</string>
@@ -29,6 +29,7 @@
     <string name="lista_titulo">Mi colección</string>
     <string name="desc_btn_ia">Recomendar un juego con IA</string>
     <string name="desc_btn_agregar">Agregar juego</string>
+    <string name="desc_btn_cerrar_sesion">Cerrar sesión</string>
     <string name="lista_cantidad">3 juegos en tu colección</string>
     <string name="juego1_nombre">Catan</string>
     <string name="juego1_info">Estrategia · 3 a 4 jugadores · 90 min</string>
