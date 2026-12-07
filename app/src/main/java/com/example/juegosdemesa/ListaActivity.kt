@@ -10,11 +10,14 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.google.firebase.auth.FirebaseAuth
 
 class ListaActivity : AppCompatActivity() {
 
     lateinit var rvJuegos: RecyclerView
     lateinit var txtCantidad: TextView
+
+    lateinit var auth: FirebaseAuth
 
     val juegos = mutableListOf(
         Juego("Catan", "Estrategia", "3 a 4", 90, "Ideal para jugar en familia los domingos.", 12),
@@ -35,6 +38,8 @@ class ListaActivity : AppCompatActivity() {
             insets
         }
 
+        auth = FirebaseAuth.getInstance()
+
         txtCantidad = findViewById(R.id.txtCantidadLista)
         txtCantidad.text = "${juegos.size} juegos en tu colección"
 
@@ -52,6 +57,7 @@ class ListaActivity : AppCompatActivity() {
     }
 
     fun cerrarSesion(view: View) {
+        auth.signOut()
         startActivity(Intent(this, MainActivity::class.java))
         finish()
     }
