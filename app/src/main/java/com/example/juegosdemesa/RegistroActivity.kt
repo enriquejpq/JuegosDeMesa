@@ -12,6 +12,8 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.auth.FirebaseAuthUserCollisionException
 
 class RegistroActivity : AppCompatActivity() {
 
@@ -21,6 +23,8 @@ class RegistroActivity : AppCompatActivity() {
     lateinit var edtRepetir: EditText
     lateinit var rgTipoJuego: RadioGroup
     lateinit var chkTerminos: CheckBox
+
+    lateinit var auth: FirebaseAuth
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -39,6 +43,7 @@ class RegistroActivity : AppCompatActivity() {
         rgTipoJuego = findViewById(R.id.rgTipoJuegoRegistro)
         chkTerminos = findViewById(R.id.chkTerminosRegistro)
 
+        auth = FirebaseAuth.getInstance()
     }
 
     fun irALogin(view: View) {
@@ -86,8 +91,18 @@ class RegistroActivity : AppCompatActivity() {
         val rbElegido: RadioButton = findViewById(idElegido)
         val tipoJuego = rbElegido.text.toString()
 
-        Toast.makeText(this, "Cuenta creada, $nombre. Prefieres: $tipoJuego", Toast.LENGTH_LONG)
-            .show()
-        finish()
+        auth.createUserWithEmailAndPassword(correo, contrasena)
+            .addOnCompleteListener(this) { tarea ->
+                if (tarea.isSuccessful) {
+                    auth.signOut()
+                    Toast.makeText(this, "Cuenta creada, $nombre. Prefieres: $tipoJuego", Toast.LENGTH_LONG).show()
+                    finish()
+                } else if (tarea.exception is FirebaseAuthUserCollisionException) {
+                    edtCorreo.error = "Este correo ya tiene una cuenta"
+                    edtCorreo.requestFocus()
+                } else {
+                    Toast.makeText(this, "No se pudo crear la cuenta: ${tarea.exception?.message}", Toast.LENGTH_LONG).show()
+                }
+            }
     }
 }
