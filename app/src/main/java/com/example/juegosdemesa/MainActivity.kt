@@ -10,11 +10,14 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.google.firebase.auth.FirebaseAuth
 
 class MainActivity : AppCompatActivity() {
 
     lateinit var edtCorreo: EditText
     lateinit var edtContrasena: EditText
+
+    lateinit var auth: FirebaseAuth
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -28,6 +31,8 @@ class MainActivity : AppCompatActivity() {
 
         edtCorreo = findViewById(R.id.edtCorreoLogin)
         edtContrasena = findViewById(R.id.edtContrasenaLogin)
+
+        auth = FirebaseAuth.getInstance()
     }
 
     fun ingresar(view: View) {
@@ -50,9 +55,16 @@ class MainActivity : AppCompatActivity() {
             return
         }
 
-        Toast.makeText(this, "¡Bienvenido/a, $correo!", Toast.LENGTH_SHORT).show()
-        startActivity(Intent(this, ListaActivity::class.java))
-        finish()
+        auth.signInWithEmailAndPassword(correo, contrasena)
+            .addOnCompleteListener(this) { tarea ->
+                if (tarea.isSuccessful) {
+                    Toast.makeText(this, "¡Bienvenido/a, $correo!", Toast.LENGTH_SHORT).show()
+                    startActivity(Intent(this, ListaActivity::class.java))
+                    finish()
+                } else {
+                    Toast.makeText(this, "Correo o contraseña incorrectos", Toast.LENGTH_LONG).show()
+                }
+            }
     }
 
     fun irARegistro(view: View) {
