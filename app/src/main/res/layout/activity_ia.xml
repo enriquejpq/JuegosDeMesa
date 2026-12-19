@@ -110,7 +110,8 @@
             android:layout_height="wrap_content"
             android:padding="16dp"
             android:lineSpacingExtra="4sp"
-            android:text="@string/ia_respuesta_inicial"
+            android:hint="@string/ia_respuesta_inicial"
+            tools:text="@string/ia_respuesta_ejemplo"
             android:textSize="16sp"
             android:textColor="@color/texto_principal" />
     </ScrollView>

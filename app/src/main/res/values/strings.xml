@@ -67,6 +67,12 @@
     <string name="btn_eliminar">Eliminar de mi colección</string>
 
     <!-- IA -->
+    <string name="modelo_gemini" translatable="false">gemini-3.5-flash-lite</string>
+    <string name="ia_instruccion">Eres un asistente que recomienda juegos de mesa. La persona dice: \"%1$s\". Estos son los juegos de su colección, uno por línea:\n%2$s\nRecomiéndale uno o dos juegos usando solo los juegos de esta lista, nombrándolos tal como aparecen, y explica en pocas frases por qué sirven (cantidad de jugadores y duración). Si ninguno sirve, dilo con amabilidad. Responde en español, con lenguaje respetuoso y sin formato Markdown: sin asteriscos, sin numerales y sin listas con guiones.</string>
+    <string name="ia_leyendo">Leyendo tus juegos…</string>
+    <string name="ia_pensando">Pensando en una recomendación…</string>
+    <string name="ia_sin_juegos">Todavía no tienes juegos guardados. Agrega juegos con el botón + de la Lista y vuelve a preguntar.</string>
+    <string name="ia_error">No se pudo obtener la recomendación. Revisa tu conexión e inténtalo de nuevo. (%1$s)</string>
     <string name="ia_respuesta_inicial">Escribe con quién vas a jugar y toca Recomendar juego.</string>
     <string name="ia_titulo">Recomendador IA</string>
     <string name="ia_subtitulo">Cuéntale a la IA con quién y cuánto tiempo vas a jugar</string>
