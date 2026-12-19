@@ -8,6 +8,8 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.firestore.FirebaseFirestore
 
 class DetalleActivity : AppCompatActivity() {
 
@@ -17,6 +19,8 @@ class DetalleActivity : AppCompatActivity() {
     lateinit var txtDuracion: TextView
     lateinit var txtVeces: TextView
     lateinit var txtNotas: TextView
+
+    var idJuego = ""
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -35,6 +39,7 @@ class DetalleActivity : AppCompatActivity() {
         txtVeces = findViewById(R.id.txtVecesDetalle)
         txtNotas = findViewById(R.id.txtNotasDetalle)
 
+        idJuego = intent.getStringExtra("id") ?: ""
         val nombre = intent.getStringExtra("nombre")
         val categoria = intent.getStringExtra("categoria")
         val jugadores = intent.getStringExtra("jugadores")
@@ -59,6 +64,18 @@ class DetalleActivity : AppCompatActivity() {
     }
 
     fun eliminarJuego(view: View) {
-        Toast.makeText(this, "Eliminar estará disponible pronto", Toast.LENGTH_SHORT).show()
+        val uid = FirebaseAuth.getInstance().currentUser!!.uid
+        FirebaseFirestore.getInstance()
+            .collection("usuarios").document(uid).collection("juegos")
+            .document(idJuego)
+            .delete()
+            .addOnCompleteListener { tarea ->
+                if (tarea.isSuccessful) {
+                    Toast.makeText(this, "Juego eliminado", Toast.LENGTH_SHORT).show()
+                    finish()
+                } else {
+                    Toast.makeText(this, "No se pudo eliminar: ${tarea.exception?.message}", Toast.LENGTH_LONG).show()
+                }
+            }
     }
 }

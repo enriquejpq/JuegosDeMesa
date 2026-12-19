@@ -7,6 +7,8 @@ import android.view.ViewGroup
 import android.widget.Button
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.firestore.FirebaseFirestore
 
 // El adaptador toma la lista de juegos y arma una fila (item_juego) por cada uno.
 class JuegoAdapter(private val juegos: List<Juego>) :
@@ -38,6 +40,12 @@ class JuegoAdapter(private val juegos: List<Juego>) :
         holder.btnSumar.setOnClickListener {
             juego.vecesJugado = juego.vecesJugado + 1
             holder.txtVeces.text = "Jugado ${juego.vecesJugado} veces"
+
+            val uid = FirebaseAuth.getInstance().currentUser!!.uid
+            FirebaseFirestore.getInstance()
+                .collection("usuarios").document(uid).collection("juegos")
+                .document(juego.id)
+                .update("vecesJugado", juego.vecesJugado)
         }
 
         // Tocar la fila completa: abre el Detalle con todos los datos de este juego.
