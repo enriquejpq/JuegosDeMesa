@@ -16,6 +16,11 @@ class AgregarActivity : AppCompatActivity() {
     lateinit var edtNombreJuego: EditText
     lateinit var rgCategoria: RadioGroup
 
+    lateinit var edtMinJugadores: EditText
+    lateinit var edtMaxJugadores: EditText
+    lateinit var edtDuracion: EditText
+    lateinit var edtNotas: EditText
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -28,6 +33,10 @@ class AgregarActivity : AppCompatActivity() {
 
         edtNombreJuego = findViewById(R.id.edtNombreJuegoAgregar)
         rgCategoria = findViewById(R.id.rgCategoriaAgregar)
+        edtMinJugadores = findViewById(R.id.edtMinJugadoresAgregar)
+        edtMaxJugadores = findViewById(R.id.edtMaxJugadoresAgregar)
+        edtDuracion = findViewById(R.id.edtDuracionAgregar)
+        edtNotas = findViewById(R.id.edtNotasAgregar)
     }
 
     fun volver(view: View) {

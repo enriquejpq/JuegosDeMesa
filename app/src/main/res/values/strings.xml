@@ -52,7 +52,7 @@
     <string name="hint_min_jugadores">Mínimo</string>
     <string name="hint_max_jugadores">Máximo</string>
     <string name="hint_duracion">Duración en minutos</string>
-    <string name="hint_notas">Notas (opcional)</string>
+    <string name="hint_notas">Notas</string>
     <string name="btn_guardar">Guardar juego</string>
 
     <!-- Detalle -->
