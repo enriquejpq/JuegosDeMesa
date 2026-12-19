@@ -4,6 +4,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.TextView
+import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -11,6 +12,7 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.firestore.FirebaseFirestore
 
 class ListaActivity : AppCompatActivity() {
 
@@ -19,14 +21,7 @@ class ListaActivity : AppCompatActivity() {
 
     lateinit var auth: FirebaseAuth
 
-    val juegos = mutableListOf(
-        Juego("Catan", "Estrategia", "3 a 4", 90, "Ideal para jugar en familia los domingos.", 12),
-        Juego("Dixit", "Party", "3 a 8", 30, "Funciona muy bien con amigos que no juegan mucho.", 7),
-        Juego("Uno", "Cartas", "2 a 10", 20, "Rápido de explicar, perfecto para empezar la tarde.", 25),
-        Juego("Pandemic", "Cooperativo", "2 a 4", 45, "Todos ganan o pierden juntos contra el tablero.", 4),
-        Juego("Carcassonne", "Estrategia", "2 a 5", 35, "Se arma el mapa con losetas en cada partida.", 9),
-        Juego("Código Secreto", "Party", "4 a 8", 15, "Se juega en dos equipos con pistas de una palabra.", 6)
-    )
+    val juegos = mutableListOf<Juego>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -41,11 +36,44 @@ class ListaActivity : AppCompatActivity() {
         auth = FirebaseAuth.getInstance()
 
         txtCantidad = findViewById(R.id.txtCantidadLista)
-        txtCantidad.text = "${juegos.size} juegos en tu colección"
 
         rvJuegos = findViewById(R.id.rvJuegosLista)
         rvJuegos.layoutManager = LinearLayoutManager(this)
-        rvJuegos.adapter = JuegoAdapter(juegos)
+
+    }
+
+    override fun onResume() {
+        super.onResume()
+        cargarJuegos()
+    }
+
+    fun cargarJuegos() {
+        val uid = auth.currentUser!!.uid
+        FirebaseFirestore.getInstance()
+            .collection("usuarios").document(uid).collection("juegos")
+            .orderBy("nombre")
+            .get()
+            .addOnCompleteListener { tarea ->
+                if (tarea.isSuccessful) {
+                    juegos.clear()
+                    for (documento in tarea.result) {
+                        val juego = Juego(
+                            documento.id,
+                            documento.getString("nombre") ?: "",
+                            documento.getString("categoria") ?: "",
+                            documento.getString("jugadores") ?: "",
+                            (documento.getLong("duracion") ?: 0L).toInt(),
+                            documento.getString("notas") ?: "",
+                            (documento.getLong("vecesJugado") ?: 0L).toInt()
+                        )
+                        juegos.add(juego)
+                    }
+                    txtCantidad.text = "${juegos.size} juegos en tu colección"
+                    rvJuegos.adapter = JuegoAdapter(juegos)
+                } else {
+                    Toast.makeText(this, "No se pudieron leer los juegos: ${tarea.exception?.message}", Toast.LENGTH_LONG).show()
+                }
+            }
     }
 
     fun abrirAgregar(view: View) {

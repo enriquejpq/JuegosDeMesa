@@ -44,6 +44,7 @@ class JuegoAdapter(private val juegos: List<Juego>) :
         holder.itemView.setOnClickListener {
             val contexto = holder.itemView.context
             val intent = Intent(contexto, DetalleActivity::class.java)
+            intent.putExtra("id", juego.id)
             intent.putExtra("nombre", juego.nombre)
             intent.putExtra("categoria", juego.categoria)
             intent.putExtra("jugadores", juego.jugadores)
